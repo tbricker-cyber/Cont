@@ -7,7 +7,7 @@ This small website introduces our homestead, the animals we raise, and the story
 - Added a skip link and a named main content target on all three pages so keyboard users can bypass repeated navigation.
 - Kept the existing page titles, language declarations, descriptive image alternatives, and current-page navigation labels in place across all pages.
 - Replaced the low-contrast, changing page backgrounds and unrelated border colors with one shared forest-green, cream, and sage palette on all pages.
-- Checked the shared palette’s solid text and control color pairs against WCAG AA contrast thresholds using the WebAIM contrast ratio formula: ink on paper is 12.23:1, muted green on paper is 7.27:1, primary green on paper is 7.09:1, white on primary green is 7.87:1, and error red on its pale background is 6.71:1.
+- Checked the text and focus pairs with WebAIM Contrast Checker: ink on paper is 12.22:1, ink on cards is 13.34:1, muted green on paper is 7.26:1, muted green on cards is 7.92:1, primary green on paper is 7.09:1, white on primary green is 7.87:1, error red on its pale error background is 6.71:1, and the keyboard focus outline on paper is 5.89:1.
 - Added visible keyboard focus styles and a skip link that becomes visible when focused.
 - Grouped the contact details in a fieldset with a legend and provided a programmatically associated label for each contact field.
 - Added required field checks, email format feedback, inline error text, invalid state attributes, an announced error summary with links to fields, and a live status message.
@@ -20,6 +20,9 @@ This small website introduces our homestead, the animals we raise, and the story
 
 The contact form is a front-end demonstration that validates entries in the browser and does not transmit or store submissions because this repository has no form service configured.
 
-## Validation note
+## WAVE and contrast validation
 
-The repository files were reviewed locally for page structure, labels, image alternatives, form associations, and shared color values; a live WAVE report still needs to be run against the published pages after GitHub Pages is available.
+- WAVE reported 0 errors and 0 contrast errors on the [Home page](https://wave.webaim.org/report#/https%3A%2F%2Ftbricker-cyber.github.io%2FCont%2F).
+- WAVE reported 0 errors and 0 contrast errors on the [Our Animals page](https://wave.webaim.org/report#/https%3A%2F%2Ftbricker-cyber.github.io%2FCont%2Fprojects.html).
+- WAVE reported 0 errors and 0 contrast errors on the [About Our Homestead page](https://wave.webaim.org/report#/https%3A%2F%2Ftbricker-cyber.github.io%2FCont%2Fabout.html).
+- WAVE’s page-level contrast check reported no text contrast errors, and representative palette pairs were separately checked in WebAIM Contrast Checker.
