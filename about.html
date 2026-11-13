@@ -10,9 +10,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="contact-form.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header id="page-title">
         <h1>About Our Homestead</h1>
         <p>Teri Bricker: a web student.</p>
@@ -24,7 +26,7 @@
         <a href="about.html" aria-current="page">About Our Homestead</a>
     </nav>
 
-    <main>
+    <main id="main-content">
         <section class="content-card">
             <h2>Why Homesteading?</h2>
             <p>
@@ -50,6 +52,36 @@
                 We should have done a little more research on
                 buying wooded acreage versus cleared acreage.
             </p>
+        </section>
+
+        <section class="form-card" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact Us</h2>
+            <p>Send a note about our homestead.</p>
+            <form id="contact-form" novalidate>
+                <div id="error-summary" class="error-summary" role="alert" tabindex="-1" aria-live="assertive"></div>
+                <fieldset>
+                    <legend>Your contact details</legend>
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+                        <p class="error-message" id="name-error"></p>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email address</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                        <p class="error-message" id="email-error"></p>
+                    </div>
+                </fieldset>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required aria-describedby="message-hint message-error"></textarea>
+                    <p class="hint" id="message-hint">Please include the details you’d like us to know.</p>
+                    <p class="error-message" id="message-error"></p>
+                </div>
+                <button type="submit">Check my message</button>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+            <p class="hint">This demonstration form checks entries in your browser; it does not send or store messages.</p>
         </section>
     </main>
 
