@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="weather.js" defer></script>
+    <script src="interactions.js" defer></script>
 </head>
 
 <body>
@@ -71,6 +72,28 @@
                 <li><a href="about.html">About Our Homestead</a></li>
             </ul>
         </section>
+        <section class="content-card">
+    <h2>Homestead Planner</h2>
+
+    <p id="homestead-tip" role="status">
+        Click below for a homestead tip.
+    </p>
+    <button id="tip-button" type="button">Show another tip</button>
+
+    <h3>My chore list</h3>
+    <form id="chore-form">
+        <label for="chore-input">Enter a chore</label>
+        <input id="chore-input" maxlength="100"
+               placeholder="Example: Feed the chickens"
+               aria-describedby="chore-preview">
+
+        <p id="chore-preview">Your chore preview appears here.</p>
+        <button type="submit">Add chore</button>
+    </form>
+
+    <p id="chore-status" role="status"></p>
+    <ul id="chore-list"></ul>
+</section>
     </main>
 
     <footer>
