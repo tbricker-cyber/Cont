@@ -26,3 +26,12 @@ The contact form is a front-end demonstration that validates entries in the brow
 - WAVE reported 0 errors and 0 contrast errors on the [Our Animals page](https://wave.webaim.org/report#/https%3A%2F%2Ftbricker-cyber.github.io%2FCont%2Fprojects.html).
 - WAVE reported 0 errors and 0 contrast errors on the [About Our Homestead page](https://wave.webaim.org/report#/https%3A%2F%2Ftbricker-cyber.github.io%2FCont%2Fabout.html).
 - WAVE’s page-level contrast check reported no text contrast errors, and representative palette pairs were separately checked in WebAIM Contrast Checker.
+
+## Milestone JavaScript interactions
+
+Live site: https://tbricker-cyber.github.io/Cont/
+
+1. On Our Animals, use All animals, Quail, Ducks, or Chickens to filter the gallery without reloading. animal-filter.js uses querySelector and addEventListener to change photo visibility, selected button state (aria-pressed), and a live result count. Native buttons support Tab, Enter, and Space. Without JavaScript, all photos remain visible.
+2. On About Our Homestead, submit the empty contact form to see inline required-field errors and a focused error summary. Summary links focus their associated fields. Whitespace-only entries and invalid email addresses are rejected. Correcting a field clears its error and updates the summary while preserving unresolved errors. Valid entries show a polite confirmation; this demonstration does not send messages.
+
+The optional API bonus is not included.

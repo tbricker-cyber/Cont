@@ -23,33 +23,49 @@ if (form) {
         return message;
     }
 
+    let submitted = false;
+
+    function renderSummary() {
+        const errors = fields.filter((field) => field.error.textContent);
+        summary.replaceChildren();
+        if (!errors.length) return false;
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Please correct these fields";
+        const list = document.createElement("ul");
+        errors.forEach((field) => {
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = "#" + field.input.id;
+            link.textContent = field.error.textContent;
+            link.addEventListener("click", (event) => {
+                event.preventDefault();
+                field.input.focus();
+            });
+            item.append(link);
+            list.append(item);
+        });
+        summary.append(heading, list);
+        return true;
+    }
+
     fields.forEach((field) => {
         field.input.addEventListener("input", () => {
-            if (field.input.hasAttribute("aria-invalid")) validate(field);
-            summary.replaceChildren();
+            if (submitted) {
+                validate(field);
+                renderSummary();
+            }
             status.textContent = "";
         });
     });
 
     form.addEventListener("submit", (event) => {
         event.preventDefault();
-        const errors = fields.map((field) => ({ field, message: validate(field) })).filter((item) => item.message);
+        submitted = true;
+        fields.forEach(validate);
         status.textContent = "";
-        summary.replaceChildren();
 
-        if (errors.length) {
-            const heading = document.createElement("h3");
-            heading.textContent = "Please correct these fields";
-            const list = document.createElement("ul");
-            errors.forEach(({ field, message }) => {
-                const item = document.createElement("li");
-                const link = document.createElement("a");
-                link.href = `#${field.input.id}`;
-                link.textContent = `${field.label}: ${message}`;
-                item.append(link);
-                list.append(item);
-            });
-            summary.append(heading, list);
+        if (renderSummary()) {
             summary.focus();
             return;
         }

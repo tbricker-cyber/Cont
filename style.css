@@ -98,3 +98,13 @@ footer p { margin: 0; }
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
     .gallery-grid .picture { width: 100%; }
 }
+
+/* Hidden filters stay out of layout; controls appear only after JS initializes. */
+[hidden] { display: none !important; }
+.animal-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; width: 100%; }
+.animal-filters button { border: 2px solid var(--color-primary); }
+.animal-filters button[aria-pressed="true"] { background: var(--color-surface); color: var(--color-primary); text-decoration: underline; text-underline-offset: .2em; }
+.filter-status { margin: 0; text-align: center; }
+.animal-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); align-items: center; gap: 1rem; width: 100%; }
+.gallery-grid > h2, .gallery-grid > .animal-filters, .gallery-grid > .filter-status, .gallery-grid > .animal-photos { grid-column: 1 / -1; }
+.error-summary:focus { outline: 3px solid #875100; outline-offset: 3px; }

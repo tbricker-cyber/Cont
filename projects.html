@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="animal-filter.js" defer></script>
 </head>
 
 <body>
@@ -42,30 +43,39 @@
 
         <section class="container gallery-grid" aria-labelledby="gallery-title">
             <h2 id="gallery-title">Animal Gallery</h2>
+            <div id="animal-filters" class="animal-filters" role="group" aria-label="Filter animal photos" hidden>
+                <button type="button" data-filter="all" aria-pressed="true" aria-controls="animal-photos">All animals</button>
+                <button type="button" data-filter="quail" aria-pressed="false" aria-controls="animal-photos">Quail</button>
+                <button type="button" data-filter="ducks" aria-pressed="false" aria-controls="animal-photos">Ducks</button>
+                <button type="button" data-filter="chickens" aria-pressed="false" aria-controls="animal-photos">Chickens</button>
+            </div>
+            <p id="filter-status" class="filter-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <div id="animal-photos" class="animal-photos">
 
-            <img src="quail 1.jpg"
+            <img data-animal="quail" src="quail 1.jpg"
                  alt="Quail reference photo"
                  class="picture">
 
-            <img src="quail 2.jpg"
+            <img data-animal="quail" src="quail 2.jpg"
                  alt="Second quail reference photo"
                  class="picture">
 
-            <img src="duck 1.jpg"
+            <img data-animal="ducks" src="duck 1.jpg"
                  alt="Duck reference photo"
                  class="picture">
 
-            <img src="duck2.jpg"
+            <img data-animal="ducks" src="duck2.jpg"
                  alt="Second duck reference photo"
                  class="picture">
 
-            <img src="chick 1.jpg"
+            <img data-animal="chickens" src="chick 1.jpg"
                  alt="Chick reference photo"
                  class="picture">
 
-            <img src="chick 2.jpg"
+            <img data-animal="chickens" src="chick 2.jpg"
                  alt="Second chick reference photo"
                  class="picture">
+            </div>
         </section>
 
         <section>
