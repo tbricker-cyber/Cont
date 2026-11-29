@@ -108,3 +108,6 @@ footer p { margin: 0; }
 .animal-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); align-items: center; gap: 1rem; width: 100%; }
 .gallery-grid > h2, .gallery-grid > .animal-filters, .gallery-grid > .filter-status, .gallery-grid > .animal-photos { grid-column: 1 / -1; }
 .error-summary:focus { outline: 3px solid #875100; outline-offset: 3px; }
+.weather-temperature { margin-block: .5rem; font-size: 2.5rem; font-weight: 700; }
+#weather-refresh { margin-block: 1rem; }
+button[aria-disabled="true"] { opacity: .7; cursor: wait; }

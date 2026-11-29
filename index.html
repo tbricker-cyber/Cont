@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="weather.js" defer></script>
 </head>
 
 <body>
@@ -32,6 +33,20 @@
             <img src="TB1.JPEG"
                  alt="Teri Bricker"
                  class="picture">
+        </section>
+
+        <section class="content-card" aria-labelledby="weather-title">
+            <h2 id="weather-title">Weather in Huron, Tennessee</h2>
+            <p>Current conditions near our homestead.</p>
+            <p id="weather-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <div id="weather-details" hidden>
+                <p class="weather-temperature" id="weather-temperature"></p>
+                <p id="weather-wind"></p>
+                <p class="hint" id="weather-updated"></p>
+            </div>
+            <button id="weather-refresh" type="button" aria-controls="weather-details" hidden>Refresh weather</button>
+            <noscript><p>Enable JavaScript to load the current weather.</p></noscript>
+            <p class="hint">Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
         </section>
 
         <section class="container" aria-labelledby="animal-preview-title">
